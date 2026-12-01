@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11월 25일 저녁 신청 받기</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff5ed 0%, #f7e9df 52%, #f4e6ed 100%);
+      color: #302824;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      padding: 34px 28px 30px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(92, 61, 47, 0.12);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b47759;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.35;
+      letter-spacing: -1.2px;
+      text-align: center;
+    }
+
+    .description {
+      margin: 12px 0 28px;
+      color: #83766f;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .field { margin-bottom: 19px; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #51443d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .optional {
+      margin-left: 5px;
+      color: #a69a93;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #eadfd8;
+      border-radius: 12px;
+      outline: none;
+      background: #fffdfb;
+      color: #302824;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #c88e70;
+      box-shadow: 0 0 0 3px rgba(200, 142, 112, 0.13);
+    }
+
+    input::placeholder, textarea::placeholder { color: #b8aca5; }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 7px;
+      padding: 15px;
+      border: 0;
+      border-radius: 13px;
+      background: #a9684d;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #90563e;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .error {
+      display: none;
+      margin: 14px 0 0;
+      color: #c34848;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .success {
+      display: none;
+      min-height: 260px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f6e9e0;
+      color: #a9684d;
+      font-size: 27px;
+    }
+
+    .success h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -0.7px;
+    }
+
+    @media (max-width: 380px) {
+      .container { padding: 29px 21px 25px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section id="formSection">
+      <p class="eyebrow">DINNER REQUEST</p>
+      <h1>11월 25일 저녁 신청 받기</h1>
+      <p class="description">이름과 먹고 싶은 음식을 적어주세요.<br>맛있는 저녁 메뉴를 골라볼게요!</p>
+
+      <form id="responseForm">
+        <div class="field">
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" maxlength="100" placeholder="이름을 입력해 주세요" required>
+        </div>
+
+        <div class="field">
+          <label for="food">음식</label>
+          <input id="food" name="food" type="text" maxlength="200" placeholder="먹고 싶은 음식을 입력해 주세요" required>
+        </div>
+
+        <div class="field">
+          <label for="message">하고 싶은 말<span class="optional">선택</span></label>
+          <textarea id="message" name="message" maxlength="1000" placeholder="하고 싶은 말이 있다면 적어주세요"></textarea>
+        </div>
+
+        <button id="submitButton" type="submit">확인</button>
+        <p id="errorMessage" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="successSection" class="success" aria-live="polite">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2>답장 감사합니다.</h2>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('responseForm');
+    const submitButton = document.getElementById('submitButton');
+    const errorMessage = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      errorMessage.style.display = 'none';
+      submitButton.disabled = true;
+      submitButton.textContent = '전송 중...';
+
+      const formData = {
+        name: document.getElementById('name').value,
+        food: document.getElementById('food').value,
+        message: document.getElementById('message').value
+      };
+
+      google.script.run
+        .withSuccessHandler(function () {
+          document.getElementById('formSection').style.display = 'none';
+          document.getElementById('successSection').style.display = 'flex';
+        })
+        .withFailureHandler(function (error) {
+          errorMessage.textContent = error && error.message
+            ? error.message
+            : '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+          errorMessage.style.display = 'block';
+          submitButton.disabled = false;
+          submitButton.textContent = '확인';
+        })
+        .submitResponse(formData);
+    });
+  </script>
+</body>
+</html>
